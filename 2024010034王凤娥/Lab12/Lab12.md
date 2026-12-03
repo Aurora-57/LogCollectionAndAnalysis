@@ -576,13 +576,13 @@ sudo grep -F 'course-dns-probe' /var/log/syslog | tail -n 10
 
 ```logql
 {job="syslog"} |= "course-dns-probe"
-```
+````
 
 再加一个条件，只筛选失败记录：
 
 ```logql
 {job="syslog"} |= "course-dns-probe" |= "status=FAIL"
-```
+``````
 
 每部分的作用和 Lab5 里学过的一样：
 
@@ -598,13 +598,13 @@ sudo grep -F 'course-dns-probe' /var/log/syslog | tail -n 10
 
 ```logql
 sum(count_over_time({job="syslog"} |= "course-dns-probe" |= "status=FAIL" [5m]))
-```
+`````````
 
 在查询框下方的 **Options** 里确认 **Query type** 是 **Range**，点击 **Run query** 查看曲线：
 
 - `count_over_time(... [5m])` 统计图上每个时间点往前 **5 分钟**内一共出现了多少条 `status=FAIL` 日志；
 - `sum(...)` 把结果加总成一条曲线。
-- 因为探针每 30 秒执行一次（1 分钟约 2 次），故障持续满 5 分钟后，曲线数值会升到 **10 左右**（如果故障刚开始两三分钟，读数在 4～6 也是正常的，按实际读数记录即可）。实际监控时，只要设一条“过去 5 分钟失败达到 3 次就发告警”的规则，就能很快发现 DNS 异常。
+- 因为探针每 30 秒执行一次（1 分钟约 2 次），故障持续满 5 分钟后，曲线数值会升到 **10 左右**（如果故障刚开始两三分钟，读数在 4～6 也是正常的，按实际读数记录即可）。``实际监控时，只要设一条“过去 5 分钟失败达到 3 次就发告警”的规则，就能很快发现 DNS 异常。
 
 **实验记录 4：集中平台核对结果**
 
@@ -616,7 +616,7 @@ sum(count_over_time({job="syslog"} |= "course-dns-probe" |= "status=FAIL" [5m]))
 | Grafana 中查到的一条失败日志完整原文 | 2026-12-03 09:00:46.081 … course-dns-probe: status=FAIL domain=mirrors.tuna.tsinghua.edu.cn rc=124 detail=|
 | `count_over_time(... [5m])` 曲线最新点的读数与对应时间 | 读数≈10，时间约 09:00|
 
-**截图 2：本机探针日志与集中平台查询证据。** 在一张图里包含本机 `/var/log/course-dns.log` 的连续 `FAIL` 记录、`course-dns-probe.timer` 状态，以及 Grafana Explore 查询 `course-dns-probe` 日志或统计曲线的画面（可以把终端和浏览器拼成一张图，保证看清查询语句、时间范围和结果）。
+**截图 2：本机探针日志与集中平台查询证据。** 在一张图里包含本机 `/var/log/course-dns.log` 的连续 `FAIL` 记录、`course-dns-probe.timer` 状态，以及 Grafana Explore 查询 `course-dns-probe` 日志或统计曲线的画面（可以把终端和浏览器拼成一张图，保证看清查询语句、时间范围和结果）``。
 
 ![探针日志、定时器状态与 Loki 查询结果](imgs/lab12-probe-logs.png)
 
