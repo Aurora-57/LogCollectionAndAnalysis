@@ -46,7 +46,7 @@ jobs:
 
       - name: 使用共享审核器审核并处理 PR
         # 固定完整 commit SHA：审核器升级时逐仓改这里，避免一次发版同时影响四门课。
-        uses: LiuXiYing/course-pr-reviewer@bfe47a56c51f95e7e1cdb255e2531834cb7b5455
+        uses: LiuXiYing/course-pr-reviewer@c95070bba2c6d23b2701da8b1559cfb3b4cf51d7
         with:
           config-path: .github/course-review.yml
           students-path: .github/students.yml

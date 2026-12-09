@@ -40,7 +40,7 @@ jobs:
 
       - name: 补写中断的成绩记录
         # 只读 PR 合并事实与 grades 分支，绝不合并、绝不重新审核。
-        uses: LiuXiYing/course-pr-reviewer@27337bbae625c39ce40489c06bb48f13d53d16e9
+        uses: LiuXiYing/course-pr-reviewer@c95070bba2c6d23b2701da8b1559cfb3b4cf51d7
         with:
           mode: grade-reconcile
           config-path: .github/course-review.yml
